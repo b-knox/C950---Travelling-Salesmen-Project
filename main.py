@@ -67,6 +67,18 @@ def execute_route(truck):
         # Remove the package from the undelivered packages list
         undelivered_packages.remove(next_package)
 
+    # Return to the Hub
+
+    final_location = get_address(truck.address)
+    hub_index = 0
+    dist_from_hub = load_distance_between(final_location, hub_index)
+
+    truck.mileage += dist_from_hub
+    truck.time += datetime.timedelta(hours = dist_from_hub / truck.speed)
+    truck.address = '4001 South 700 East'   # Hub address
+
+    print(f'Truck returned to Hub at {truck.time}')
+
 # --Main Execution Block--
 
 if __name__ == "__main__":
