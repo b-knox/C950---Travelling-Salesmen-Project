@@ -24,6 +24,8 @@ class HashTable:
                 self.insert(key, value)
 
     def _create_hashkey(self, key):
+
+        # Calculate bucket using modulo to ensure index is in range
         return int(key) % len(self.table)
 
     # Zybooks Chapter 6 Hashing
