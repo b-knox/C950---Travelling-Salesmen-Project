@@ -56,14 +56,15 @@ class HashTable:
     # Section 6.3.8 "Search with linear probing"
     def lookup(self, key):
 
-        bucket_index = self._create_hashkey(key)
-        first_bucket = bucket_index
+        bucket_index = self._create_hashkey(key)    # Calculate initial bucket index
+        first_bucket = bucket_index                 # Placeholder for comparison to prevent infinite loop
 
         while self.table[bucket_index] is not None:
 
             if self.table[bucket_index][0] == key:
                 return self.table[bucket_index][1]  # Return the attributes of the matching entry
 
+            # Advance to the next position in the index
             bucket_index = (bucket_index + 1) % len(self.table)
 
             # Break loop if table is sized incorrectly and no empty locations exist
