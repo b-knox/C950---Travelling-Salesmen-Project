@@ -20,8 +20,10 @@ def execute_route(truck):
         undelivered_packages.append(loaded_packages)
         loaded_packages[9] = truck.depart_time  # Update departure time when truck leaves
 
+
+
     # Clear the truck's internal list
-    truck.load.clear()
+    # truck.load.clear()
 
     # Run the delivery simulation for every package on the truck
     while len(undelivered_packages) > 0:
@@ -224,14 +226,23 @@ if __name__ == "__main__":
                 user_time = datetime.timedelta(hours=h, minutes=m)
 
                 print(f'\nStatus Report at {user_time}')
-                print(f'{'ID':<5} {'Address':<40} {'City':<20} {'Zip':<10} {'Weight':<10} {'Deadline':<15} {'Status':<20}')
+                print(f'{'ID':<5} {'Address':<40} {'City':<20} {'Zip':<10} {'Weight':<10} {'Deadline':<15} {'Status':<20} {'Truck':<10}')
                 print('-' * 110)
 
                 # Loop through packages
                 for pkg_id in range(1, 41):
 
                     package = package_hash_table.lookup(pkg_id)
-                    status = check_package_at_time(pkg_id, user_time, package_hash_table)   # Call helper function to get details
+                    status = check_package_at_time(pkg_id, user_time, package_hash_table)
+
+                    if pkg_id in truck1.load:
+                        truck_num = '1'
+                    elif pkg_id in truck2.load:
+                        truck_num = '2'
+                    else:
+                        truck_num = '3'
+
+                    # Call helper function to get details
 
                     '''
                     address_display = package[0]
@@ -252,7 +263,7 @@ if __name__ == "__main__":
                             zip_display = '84111'
                     '''
 
-                    print(f"{pkg_id:<5} {package[0]:<40} {package[1]:<20} {package[3]:<10} {package[5]:<10} {package[4]:<15} {package[7]:<20}")
+                    print(f"{pkg_id:<5} {package[0]:<40} {package[1]:<20} {package[3]:<10} {package[5]:<10} {package[4]:<15} {package[7]:<20} {truck_num:<10}")
 
             except ValueError:
                 print('Invalid time format. Please use HH:MM.')
