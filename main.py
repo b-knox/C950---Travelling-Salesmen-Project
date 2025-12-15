@@ -226,8 +226,8 @@ if __name__ == "__main__":
                 user_time = datetime.timedelta(hours=h, minutes=m)
 
                 print(f'\nStatus Report at {user_time}')
-                print(f'{'ID':<5} {'Address':<40} {'City':<20} {'Zip':<10} {'Weight':<10} {'Deadline':<15} {'Status':<20} {'Truck':<10}')
-                print('-' * 110)
+                print(f'{'ID':<5} {'Address':<40} {'City':<20} {'Zip':<10} {'Weight':<10} {'Deadline':<15} {'Status':<20} {'Truck':^10}')
+                print('-' * 150)
 
                 # Loop through packages
                 for pkg_id in range(1, 41):
@@ -263,7 +263,7 @@ if __name__ == "__main__":
                             zip_display = '84111'
                     '''
 
-                    print(f"{pkg_id:<5} {package[0]:<40} {package[1]:<20} {package[3]:<10} {package[5]:<10} {package[4]:<15} {package[7]:<20} {truck_num:<10}")
+                    print(f"{pkg_id:<5} {package[0]:<40} {package[1]:<20} {package[3]:<10} {package[5]:<10} {package[4]:<15} {package[7]:<20} {truck_num:^10}")
 
             except ValueError:
                 print('Invalid time format. Please use HH:MM.')
