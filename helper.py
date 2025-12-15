@@ -93,6 +93,8 @@ def check_package_at_time(package_id, user_time, package_hash_table):
     # Get the departure and delivery time
     delivery_time = package[8]
     departure_time = package[9]
+    delayed_pkg = [6, 25, 28, 32]
+    flight_arrival = datetime.timedelta(hours=9, minutes=5)
 
     if package_id == 9:
 
@@ -106,9 +108,10 @@ def check_package_at_time(package_id, user_time, package_hash_table):
             package[0] = '410 S State St'
             package[3] = '84111'
 
-
     # Logic to peer into the crystal ball and determine status at a specific time
-    if departure_time is None or departure_time == "":
+    if package_id in delayed_pkg and user_time < flight_arrival:
+        package[7] = 'Delayed'
+    elif departure_time is None or departure_time == "":
         package[7] = 'At Hub'
     elif user_time < departure_time:
         package[7] = 'At Hub'
