@@ -227,7 +227,7 @@ if __name__ == "__main__":
 
                 print(f'\nStatus Report at {user_time}')
                 print(f'{'ID':<5} {'Address':<40} {'City':<20} {'Zip':<10} {'Weight':<10} {'Deadline':<15} {'Status':<20} {'Truck':^10}')
-                print('-' * 150)
+                print('-' * 140)
 
                 # Loop through packages
                 for pkg_id in range(1, 41):
